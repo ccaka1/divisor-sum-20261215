@@ -127,7 +127,9 @@ def sigma(x):
 def main():
     in_dir = Path(os.environ.get("MAKEFUN_INPUT_DIR", "/input"))
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    source = next(in_dir.glob("*.in"))
+    # The grader mounts one .in file; sorting keeps the choice
+    # deterministic even if a stray file sits beside it.
+    source = sorted(in_dir.glob("*.in"))[0]
     numbers = [int(t) for t in source.read_text().split()]
     count, values = numbers[0], numbers[1:1 + numbers[0]]
     assert len(values) == count
